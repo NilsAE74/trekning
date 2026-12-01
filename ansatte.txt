@@ -1,0 +1,19 @@
+# Hentet fra tabellen "Ansatte" i vinlotteri (Supabase), 01.12.2026.
+# Én person per linje. Linjer som starter med # ignoreres.
+Erik
+Frode
+Gunder
+Gunnar
+Inge H
+Inge O
+Kirsti
+Liv
+Nils Andreas
+Nils Melhuus
+Ola
+Øystein
+Per Magne
+Stein
+Thomas
+Ting
+Tom
