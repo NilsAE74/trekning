@@ -3,50 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lagtrekning</title>
+<title>Julelagtrekning</title>
 <style>
   :root {
-    --bg: #0e1a16;
-    --bg-2: #13241e;
-    --panel: #182c25;
-    --line: #2a4239;
-    --text: #f3efe4;
-    --muted: #9fb2a8;
-    --gold: #e6b84f;
-    --red: #c8453b;
-    --radius: 14px;
-    --team-0: #e6b84f;
-    --team-1: #d9574c;
-    --team-2: #5fb3a1;
-    --team-3: #8fa7e8;
-    --team-4: #d48ad0;
-    --team-5: #9ccc65;
-    --team-6: #f08f4f;
-    --team-7: #6fc6e8;
+    --bg: #0a1712;
+    --bg-2: #10241b;
+    --panel: rgba(20, 44, 33, .82);
+    --line: #2f5242;
+    --text: #fbf6ea;
+    --muted: #a9c0b2;
+    --gold: #f0c35a;
+    --gold-2: #b98a25;
+    --red: #c9362f;
+    --radius: 16px;
+    --serif: Georgia, "Times New Roman", "Liberation Serif", serif;
+    --team-0: #e8483e;
+    --team-1: #f0c35a;
+    --team-2: #4fb57a;
+    --team-3: #9cd0f0;
+    --team-4: #e48ac0;
+    --team-5: #f29a4a;
+    --team-6: #c9e06a;
+    --team-7: #d8d2ff;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
-    background: radial-gradient(ellipse at 50% -10%, #1d3a30 0%, var(--bg) 60%) fixed, var(--bg);
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(240, 195, 90, .10) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% -20%, #1f4a37 0%, var(--bg) 62%) fixed,
+      var(--bg);
     color: var(--text);
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     display: flex; flex-direction: column;
+    overflow-x: hidden;
   }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
   .hidden { display: none !important; }
 
+  /* Snø bak alt innhold */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  header, main { position: relative; z-index: 1; }
+
+  /* ---------- Lysslynge ---------- */
+  .garland { position: relative; height: 34px; z-index: 2; pointer-events: none; }
+  .garland svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bulbs { position: absolute; inset: 0; }
+  .bulb {
+    position: absolute; width: 11px; height: 17px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--c); transform: translate(-50%, 0);
+    box-shadow: 0 0 10px 2px var(--c);
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  .bulb::before {
+    content: ""; position: absolute; top: -4px; left: 2px; width: 7px; height: 5px; border-radius: 2px; background: #5b6b62;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; box-shadow: 0 0 2px 0 var(--c); } }
+
   header {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: clamp(12px, 2vh, 24px) clamp(16px, 3vw, 40px);
+    padding: 4px clamp(16px, 3vw, 40px) clamp(10px, 1.6vh, 20px);
   }
   h1 {
-    margin: 0; font-weight: 700; letter-spacing: .02em;
-    font-size: clamp(22px, 2.6vw, 44px);
+    margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: .01em;
+    font-size: clamp(24px, 3vw, 52px);
+    color: var(--gold);
+    text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 0 24px rgba(240,195,90,.25);
   }
-  h1 span { color: var(--gold); }
+  h1 small { display: block; font-family: inherit; font-style: italic; font-weight: 400; color: var(--text); font-size: .45em; letter-spacing: .04em; opacity: .85; }
+  .header-btns { display: flex; gap: 8px; }
   .icon-btn {
-    background: transparent; border: 1px solid var(--line); border-radius: 10px;
+    background: rgba(0,0,0,.2); border: 1px solid var(--line); border-radius: 10px;
     padding: 8px 12px; color: var(--muted);
   }
   .icon-btn:hover { color: var(--text); border-color: var(--muted); }
@@ -55,38 +83,44 @@
 
   /* ---------- Oppsett ---------- */
   #setup { max-width: 1100px; width: 100%; margin: 0 auto; display: grid; gap: 20px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
-  .card h2 { margin: 0 0 4px; font-size: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px;
+    backdrop-filter: blur(3px);
+  }
+  .card h2 { margin: 0 0 4px; font-size: 20px; font-family: var(--serif); color: var(--gold); }
   .card p.hint { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     border: 1px solid var(--line); background: var(--bg-2); border-radius: 999px;
     padding: 7px 14px; font-size: 15px; transition: opacity .15s, border-color .15s;
   }
+  .chip[aria-pressed="true"]::before { content: "❄ "; color: var(--muted); }
   .chip[aria-pressed="false"] { opacity: .38; text-decoration: line-through; }
-  .chip:hover { border-color: var(--muted); }
+  .chip:hover { border-color: var(--gold); }
   .row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
   .stepper { display: inline-flex; align-items: center; gap: 10px; }
   .stepper button { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-2); font-size: 20px; line-height: 1; }
   .stepper output { min-width: 2ch; text-align: center; font-size: 22px; font-weight: 700; }
   label.check { display: inline-flex; gap: 10px; align-items: center; cursor: pointer; }
-  label.check input { width: 18px; height: 18px; accent-color: var(--gold); }
-  .team-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-  .team-names input {
-    width: 100%; background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px;
-    padding: 9px 12px; border-left: 5px solid var(--c);
-  }
+  label.check input { width: 18px; height: 18px; accent-color: var(--red); }
+  .team-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .team-name { display: flex; align-items: center; gap: 8px; background: var(--bg-2); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 8px; padding-left: 10px; }
+  .team-name span { font-size: 20px; }
+  .team-name input { width: 100%; background: transparent; border: 0; padding: 9px 12px 9px 0; outline: none; }
   .summary { color: var(--muted); font-size: 15px; }
   .primary {
-    background: var(--gold); color: #1b1404; border: 0; border-radius: 12px;
+    background: linear-gradient(180deg, #e14b40, var(--red)); color: #fff; border: 0; border-radius: 12px;
     padding: 14px 28px; font-size: 18px; font-weight: 700;
+    box-shadow: 0 4px 0 #7d1d18, 0 0 0 2px rgba(240,195,90,.5) inset;
   }
+  .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #7d1d18, 0 0 0 2px rgba(240,195,90,.5) inset; }
   .primary:disabled { opacity: .4; cursor: not-allowed; }
   .secondary {
-    background: transparent; border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(0,0,0,.2); border: 1px solid var(--line); border-radius: 12px;
     padding: 13px 22px; font-size: 16px;
   }
   .secondary:hover { border-color: var(--muted); }
+  .secondary:disabled { opacity: .4; cursor: not-allowed; }
   #loadCard .drop {
     border: 2px dashed var(--line); border-radius: 12px; padding: 28px; text-align: center; color: var(--muted);
   }
@@ -95,38 +129,64 @@
   .error { color: #ff9b8f; }
 
   /* ---------- Trekning ---------- */
-  #draw { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: clamp(12px, 2.5vh, 28px); min-height: 0; }
+  #draw { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: clamp(14px, 2.6vh, 30px); min-height: 0; }
+
+  /* Scenen er en gave: rødt bånd rundt, gull sløyfe på toppen */
   #stage {
     position: relative; text-align: center;
     min-height: clamp(150px, 26vh, 280px);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 12px;
-    overflow: hidden;
+    background:
+      linear-gradient(90deg, transparent calc(50% - 22px), rgba(201,54,47,.32) calc(50% - 22px), rgba(201,54,47,.32) calc(50% + 22px), transparent calc(50% + 22px)),
+      var(--panel);
+    border: 2px solid var(--gold-2);
+    border-radius: var(--radius);
+    padding: 18px 12px 12px;
+    box-shadow: 0 0 0 6px rgba(201,54,47,.35), 0 10px 40px rgba(0,0,0,.35);
+    margin-top: 14px;
   }
-  #stageLabel { color: var(--muted); font-size: clamp(14px, 1.4vw, 22px); letter-spacing: .12em; text-transform: uppercase; min-height: 1.4em; }
+  .bow {
+    position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+    width: 84px; height: 40px; pointer-events: none;
+  }
+  #stageLabel { color: var(--muted); font-size: clamp(14px, 1.4vw, 22px); letter-spacing: .14em; text-transform: uppercase; min-height: 1.4em; }
   #stageName {
-    font-size: clamp(44px, 7vw, 120px); font-weight: 800; line-height: 1.1; margin: 4px 0;
+    font-family: var(--serif);
+    font-size: clamp(46px, 7.2vw, 124px); font-weight: 700; line-height: 1.1; margin: 4px 0;
     transition: color .2s, transform .2s;
+    text-shadow: 0 3px 0 rgba(0,0,0,.35);
   }
   #stageName.rolling { color: var(--muted); transform: scale(.96); }
-  #stageName.landed { animation: land .45s cubic-bezier(.2,1.6,.4,1); }
+  #stageName.landed { animation: land .5s cubic-bezier(.2,1.6,.4,1); text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 30px currentColor; }
   @keyframes land { from { transform: scale(.7); } to { transform: scale(1); } }
   #stageTeam { font-size: clamp(18px, 2vw, 32px); font-weight: 600; min-height: 1.3em; }
 
   #teams { display: grid; gap: clamp(10px, 1.5vw, 20px); min-height: 0; }
+  /* Lagkortene er gavelapper med bånd i lagfargen */
   .team {
+    position: relative;
     background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    border-top: 6px solid var(--c); padding: clamp(10px, 1.4vw, 18px); display: flex; flex-direction: column; min-height: 0;
+    padding: clamp(10px, 1.4vw, 18px); display: flex; flex-direction: column; min-height: 0;
+    overflow: hidden;
   }
-  .team h3 { margin: 0 0 10px; font-size: clamp(18px, 1.8vw, 30px); color: var(--c); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .team h3 small { color: var(--muted); font-size: .6em; font-weight: 500; }
+  .team::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
+    background: repeating-linear-gradient(-45deg, var(--c) 0 10px, #fbf6ea 10px 16px);
+    opacity: .9;
+  }
+  .team h3 {
+    margin: 6px 0 10px; font-family: var(--serif); font-size: clamp(19px, 1.9vw, 32px); color: var(--c);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .team h3 .icon { font-size: 1.15em; margin-right: 6px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  .team h3 small { color: var(--muted); font-family: "Segoe UI", system-ui, sans-serif; font-size: .55em; font-weight: 500; white-space: nowrap; }
   .team ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .member {
-    background: var(--bg-2); border-radius: 9px; padding: clamp(6px, .9vh, 12px) 12px;
+    background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.04); border-radius: 9px; padding: clamp(6px, .9vh, 12px) 12px;
     font-size: clamp(16px, 1.6vw, 28px); font-weight: 600;
     animation: pop .4s ease-out;
   }
+  .member.captain { border-color: var(--c); }
   .member.captain::before { content: "★ "; color: var(--c); }
   .member.captain::after { content: " kaptein"; color: var(--muted); font-size: .6em; font-weight: 500; }
   @keyframes pop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
@@ -135,7 +195,7 @@
   .flyer {
     position: fixed; z-index: 10; pointer-events: none; margin: 0;
     background: var(--bg-2); border-radius: 9px; font-weight: 700; white-space: nowrap;
-    border: 2px solid var(--c);
+    border: 2px solid var(--c); box-shadow: 0 0 18px var(--c);
   }
 
   #controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
@@ -143,21 +203,31 @@
   .keys { color: var(--muted); font-size: 13px; }
   kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; font-family: inherit; }
 
-  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+  #burst { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
 
   @media (max-width: 700px) {
     #teams { grid-template-columns: 1fr 1fr !important; }
     .keys { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .member, #stageName.landed { animation: none; }
+    .member, #stageName.landed, .bulb { animation: none; }
   }
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
+
+<div class="garland" aria-hidden="true">
+  <svg preserveAspectRatio="none" viewBox="0 0 1000 34"><path id="wire" d="" fill="none" stroke="#3d4a43" stroke-width="2"/></svg>
+  <div class="bulbs" id="bulbs"></div>
+</div>
+
 <header>
-  <h1>Julebordquiz <span>·</span> lagtrekning</h1>
-  <button class="icon-btn" id="fullscreenBtn" title="Fullskjerm (F)">⛶ Fullskjerm</button>
+  <h1>Julebordquiz <small>lagtrekning</small></h1>
+  <div class="header-btns">
+    <button class="icon-btn" id="soundBtn" title="Lyd av/på (M)">🔔 Lyd på</button>
+    <button class="icon-btn" id="fullscreenBtn" title="Fullskjerm (F)">⛶ Fullskjerm</button>
+  </div>
 </header>
 
 <main>
@@ -193,7 +263,7 @@
       <p class="hint">Kan endres her før trekningen.</p>
       <div class="team-names" id="teamNames"></div>
       <div class="row" style="margin-top:20px">
-        <button class="primary" id="startBtn">Start trekningen</button>
+        <button class="primary" id="startBtn">🎁 Start trekningen</button>
       </div>
     </div>
   </section>
@@ -201,6 +271,12 @@
   <!-- Trekning -->
   <section id="draw" class="hidden">
     <div id="stage">
+      <svg class="bow" viewBox="0 0 84 40" aria-hidden="true">
+        <path d="M42 22 C30 2, 6 2, 8 16 C10 28, 30 26, 42 22 Z" fill="#f0c35a" stroke="#b98a25" stroke-width="2"/>
+        <path d="M42 22 C54 2, 78 2, 76 16 C74 28, 54 26, 42 22 Z" fill="#f0c35a" stroke="#b98a25" stroke-width="2"/>
+        <path d="M38 22 L30 40 M46 22 L54 40" stroke="#b98a25" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="42" cy="21" r="7" fill="#e0ad3e" stroke="#b98a25" stroke-width="2"/>
+      </svg>
       <div id="stageLabel"></div>
       <div id="stageName">Klar?</div>
       <div id="stageTeam"></div>
@@ -208,25 +284,26 @@
     <div id="teams"></div>
     <div id="controls">
       <button class="secondary" id="backBtn">Tilbake</button>
-      <button class="primary" id="nextBtn">Trekk neste</button>
+      <button class="primary" id="nextBtn">🎁 Trekk neste</button>
       <button class="secondary" id="autoBtn">Trekk resten</button>
       <span id="progress"></span>
-      <span class="keys"><kbd>Mellomrom</kbd> neste · <kbd>A</kbd> resten · <kbd>F</kbd> fullskjerm</span>
+      <span class="keys"><kbd>Mellomrom</kbd> neste · <kbd>A</kbd> resten · <kbd>M</kbd> lyd · <kbd>F</kbd> fullskjerm</span>
     </div>
   </section>
 </main>
 
-<canvas id="confetti"></canvas>
+<canvas id="burst"></canvas>
 
 <script>
 (() => {
-  const DEFAULT_TEAM_NAMES = ['Nissene', 'Reinsdyrene', 'Pepperkakene', 'Grantrærne', 'Juleribba', 'Gløggen', 'Marsipangrisene', 'Sludd'];
+  const DEFAULT_TEAM_NAMES = ['Nissene', 'Reinsdyrene', 'Pepperkakene', 'Grantrærne', 'Juleribba', 'Gløggen', 'Marsipangrisene', 'Snømennene'];
+  const TEAM_ICONS = ['🎅', '🦌', '🍪', '🎄', '🍖', '🍷', '🐷', '⛄'];
   const MIN_TEAMS = 2, MAX_TEAMS = 8;
 
   const $ = id => document.getElementById(id);
   const state = {
-    names: [],            // alle navn fra fila
-    present: new Set(),   // de som er med
+    names: [],
+    present: new Set(),
     teamCount: 4,
     teamNames: [...DEFAULT_TEAM_NAMES],
     plan: [],             // [{ name, team, captain }] i avsløringsrekkefølge
@@ -234,6 +311,8 @@
     busy: false,
     auto: false,
   };
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // ---------- Tilfeldighet (kryptografisk, ikke Math.random) ----------
   function randInt(max) {
@@ -250,6 +329,44 @@
     }
     return a;
   }
+
+  // ---------- Lyd (syntetisert, ingen filer) ----------
+  let audio = null, soundOn = true;
+  function ac() {
+    if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch { audio = null; } }
+    if (audio?.state === 'suspended') audio.resume();
+    return audio;
+  }
+  function tone(freq, start, dur, gain, type = 'sine') {
+    const ctx = ac(); if (!ctx || !soundOn) return;
+    const t = ctx.currentTime + start;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(gain, t + .005);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + dur + .05);
+  }
+  const tick = () => tone(1800 + Math.random() * 400, 0, .04, .03, 'triangle');
+  // Bjelle: grunntone med uharmoniske overtoner
+  function bell(base = 880, start = 0, vol = .18) {
+    tone(base, start, 1.6, vol);
+    tone(base * 2.76, start, .9, vol * .35);
+    tone(base * 5.4, start, .4, vol * .15);
+  }
+  const landSound = captain => captain ? (bell(659, 0), bell(988, .12)) : bell(880);
+  function fanfare() {
+    // Starten av «Jingle Bells»-refrenget (folketone)
+    const n = { E: 659, G: 784, C: 523, D: 587 };
+    [['E',0],['E',.18],['E',.36],['E',.72],['E',.9],['E',1.08],['E',1.44],['G',1.62],['C',1.8],['D',2.04],['E',2.22]]
+      .forEach(([k, t]) => bell(n[k], t, .14));
+  }
+  function setSound(on) {
+    soundOn = on;
+    $('soundBtn').textContent = on ? '🔔 Lyd på' : '🔕 Lyd av';
+  }
+  $('soundBtn').onclick = () => { setSound(!soundOn); if (soundOn) bell(1046, 0, .12); };
 
   // ---------- Navneliste ----------
   function parseNames(text) {
@@ -297,6 +414,7 @@
 
   // ---------- Oppsett ----------
   const teamColor = i => `var(--team-${i % 8})`;
+  const teamName = i => state.teamNames[i] ?? `Lag ${i + 1}`;
 
   function renderSetup() {
     const chips = $('chips');
@@ -317,12 +435,17 @@
     const tn = $('teamNames');
     tn.innerHTML = '';
     for (let i = 0; i < state.teamCount; i++) {
+      const wrap = document.createElement('div');
+      wrap.className = 'team-name';
+      wrap.style.setProperty('--c', teamColor(i));
+      const icon = document.createElement('span');
+      icon.textContent = TEAM_ICONS[i];
       const inp = document.createElement('input');
-      inp.value = state.teamNames[i] ?? `Lag ${i + 1}`;
-      inp.style.setProperty('--c', teamColor(i));
+      inp.value = teamName(i);
       inp.setAttribute('aria-label', `Navn på lag ${i + 1}`);
       inp.oninput = () => { state.teamNames[i] = inp.value.trim() || `Lag ${i + 1}`; };
-      tn.appendChild(inp);
+      wrap.append(icon, inp);
+      tn.appendChild(wrap);
     }
 
     const n = state.present.size, t = state.teamCount;
@@ -356,8 +479,9 @@
       const col = document.createElement('div');
       col.className = 'team';
       col.style.setProperty('--c', teamColor(i));
-      col.innerHTML = `<h3><span></span><small></small></h3><ol></ol>`;
-      col.querySelector('h3 span').textContent = state.teamNames[i] ?? `Lag ${i + 1}`;
+      col.innerHTML = `<h3><span><span class="icon"></span><span class="tname"></span></span><small></small></h3><ol></ol>`;
+      col.querySelector('.icon').textContent = TEAM_ICONS[i];
+      col.querySelector('.tname').textContent = teamName(i);
       col.dataset.team = i;
       wrap.appendChild(col);
     }
@@ -379,6 +503,7 @@
   }
 
   function startDraw() {
+    ac(); // lyd må startes av et klikk
     state.plan = makePlan();
     state.revealed = 0;
     state.auto = false;
@@ -387,6 +512,7 @@
     $('stageLabel').textContent = state.plan[0]?.captain ? 'Først: kapteinene' : '';
     $('stageName').textContent = 'Klar?';
     $('stageName').style.color = '';
+    $('stageName').classList.remove('landed');
     $('stageTeam').textContent = '';
     renderTeams();
   }
@@ -396,11 +522,8 @@
     state.auto = false;
     $('draw').classList.add('hidden');
     $('setup').classList.remove('hidden');
-    stopConfetti();
+    stopBurst();
   };
-
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   async function rollTo(finalName, pool) {
     const el = $('stageName');
@@ -415,6 +538,7 @@
         do { n = pool[randInt(pool.length)]; } while (n === last && pool.length > 1);
         last = n;
         el.textContent = n;
+        if (!state.auto) tick();
         await sleep(40 + Math.pow(s / steps, 3) * 220); // bremser ned mot slutten
       }
     }
@@ -438,8 +562,7 @@
       fly.className = 'flyer';
       fly.style.setProperty('--c', teamColor(entry.team));
       fly.textContent = entry.name;
-      const fs = getComputedStyle(li).fontSize;
-      fly.style.fontSize = fs;
+      fly.style.fontSize = getComputedStyle(li).fontSize;
       fly.style.padding = getComputedStyle(li).padding;
       document.body.appendChild(fly);
       const fr = fly.getBoundingClientRect();
@@ -460,14 +583,16 @@
     updateCounts();
 
     const entry = state.plan[state.revealed];
-    const teamName = state.teamNames[entry.team] ?? `Lag ${entry.team + 1}`;
+    const tName = teamName(entry.team);
     const remaining = state.plan.slice(state.revealed).map(p => p.name);
 
-    $('stageLabel').textContent = entry.captain ? `Kaptein for ${teamName}` : `Trekning ${state.revealed + 1}`;
+    $('stageLabel').textContent = entry.captain ? `Kaptein for ${tName}` : `Trekning ${state.revealed + 1}`;
     $('stageTeam').textContent = '';
     await rollTo(entry.name, remaining);
+    landSound(entry.captain);
+    sparkle($('stageName').getBoundingClientRect(), entry.captain ? 60 : 30);
     $('stageName').style.color = teamColor(entry.team);
-    $('stageTeam').textContent = `→ ${teamName}`;
+    $('stageTeam').textContent = `→ ${TEAM_ICONS[entry.team]} ${tName}`;
     $('stageTeam').style.color = teamColor(entry.team);
     await sleep(state.auto ? 350 : 900);
     await flyToTeam(entry);
@@ -482,6 +607,7 @@
 
   async function autoRun() {
     if (state.auto) return;
+    ac();
     state.auto = true;
     updateCounts();
     while (state.auto && state.revealed < state.plan.length) {
@@ -494,11 +620,12 @@
 
   function finish() {
     $('stageLabel').textContent = '';
-    $('stageName').textContent = 'Lagene er klare!';
+    $('stageName').textContent = 'God jul!';
     $('stageName').style.color = 'var(--gold)';
-    $('stageTeam').textContent = 'Lykke til';
+    $('stageTeam').textContent = 'Lagene er klare – lykke til med quizen';
     $('stageTeam').style.color = '';
-    startConfetti();
+    fanfare();
+    celebrate();
   }
 
   $('nextBtn').onclick = revealNext;
@@ -514,40 +641,129 @@
     if (e.target.tagName === 'INPUT') return;
     const drawing = !$('draw').classList.contains('hidden');
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    else if (e.key === 'm' || e.key === 'M') setSound(!soundOn);
     else if (drawing && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); revealNext(); }
     else if (drawing && (e.key === 'a' || e.key === 'A')) autoRun();
   });
 
-  // ---------- Konfetti ----------
-  const cv = $('confetti'), ctx = cv.getContext('2d');
+  // ---------- Lysslynge ----------
+  function buildGarland() {
+    const n = Math.max(12, Math.round(innerWidth / 70));
+    const sag = 18, swags = n / 2;
+    let d = 'M0 4';
+    for (let i = 0; i < swags; i++) {
+      const x0 = (i / swags) * 1000, x1 = ((i + 1) / swags) * 1000;
+      d += ` Q${(x0 + x1) / 2} ${4 + sag * 2} ${x1} 4`;
+    }
+    $('wire').setAttribute('d', d);
+    const colors = ['#e8483e', '#f0c35a', '#4fb57a', '#9cd0f0'];
+    const bulbs = $('bulbs');
+    bulbs.innerHTML = '';
+    for (let i = 0; i < n; i++) {
+      // Plasser pærene på tråden: y for en kvadratisk bue er 4 + 4·sag·t(1−t)
+      const pos = (i + .5) / n;
+      const t = (pos * swags) % 1;
+      const y = 4 + 4 * sag * t * (1 - t) - 2;
+      const b = document.createElement('span');
+      b.className = 'bulb';
+      b.style.left = `${pos * 100}%`;
+      b.style.top = `${y}px`;
+      b.style.setProperty('--c', colors[i % colors.length]);
+      b.style.animationDelay = `${(i % 4) * .6}s`;
+      bulbs.appendChild(b);
+    }
+  }
+
+  // ---------- Snø ----------
+  const snow = $('snow'), sctx = snow.getContext('2d');
+  let flakes = [];
+  function sizeSnow() {
+    snow.width = innerWidth; snow.height = innerHeight;
+    const count = Math.round(innerWidth * innerHeight / 9000);
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snow.width, y: Math.random() * snow.height,
+      r: .8 + Math.random() * 2.4, vy: .3 + Math.random() * .9, phase: Math.random() * Math.PI * 2,
+    }));
+  }
+  function snowLoop(t) {
+    sctx.clearRect(0, 0, snow.width, snow.height);
+    sctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (const f of flakes) {
+      f.y += f.vy;
+      f.x += Math.sin(t / 1600 + f.phase) * .35;
+      if (f.y > snow.height + 4) { f.y = -4; f.x = Math.random() * snow.width; }
+      sctx.globalAlpha = .35 + f.r / 4;
+      sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sctx.fill();
+    }
+    sctx.globalAlpha = 1;
+    requestAnimationFrame(snowLoop);
+  }
+
+  // ---------- Gnister og feiring ----------
+  const cv = $('burst'), ctx = cv.getContext('2d');
   let parts = [], raf = 0;
-  function startConfetti() {
+  const burstColors = ['#f0c35a', '#e8483e', '#4fb57a', '#fbf6ea', '#9cd0f0'];
+  function drawStar(x, y, r, rot) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rr = i % 2 ? r * .45 : r, a = i * Math.PI / 5;
+      ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function runBurst() {
+    cancelAnimationFrame(raf);
+    const step = () => {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      parts = parts.filter(p => p.life > 0 && p.y < cv.height + 30);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .99; p.rot += p.vr; p.life--;
+        ctx.globalAlpha = Math.min(1, p.life / 30);
+        ctx.fillStyle = p.c;
+        if (p.kind === 'flake') {
+          ctx.font = `${p.r * 2.4}px serif`; ctx.fillText('❄', p.x, p.y);
+        } else drawStar(p.x, p.y, p.r, p.rot);
+      }
+      ctx.globalAlpha = 1;
+      if (parts.length) raf = requestAnimationFrame(step); else ctx.clearRect(0, 0, cv.width, cv.height);
+    };
+    step();
+  }
+  function sparkle(rect, count) {
     if (reduceMotion) return;
     cv.width = innerWidth; cv.height = innerHeight;
-    const colors = ['#e6b84f', '#d9574c', '#5fb3a1', '#8fa7e8', '#f3efe4'];
-    parts = Array.from({ length: 220 }, () => ({
-      x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5,
-      w: 6 + Math.random() * 6, h: 8 + Math.random() * 10,
-      vy: 2 + Math.random() * 3, vx: -1 + Math.random() * 2,
-      r: Math.random() * Math.PI, vr: -.1 + Math.random() * .2,
-      c: colors[Math.floor(Math.random() * colors.length)],
-    }));
-    cancelAnimationFrame(raf);
-    const tick = () => {
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      let alive = 0;
-      for (const p of parts) {
-        p.x += p.vx; p.y += p.vy; p.r += p.vr;
-        if (p.y < cv.height + 20) alive++;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-        ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      }
-      if (alive) raf = requestAnimationFrame(tick); else ctx.clearRect(0, 0, cv.width, cv.height);
-    };
-    tick();
+    const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 6;
+      parts.push({
+        x: cx + (Math.random() - .5) * rect.width * .6, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, g: .12,
+        r: 3 + Math.random() * 5, rot: Math.random() * 6, vr: -.2 + Math.random() * .4,
+        c: burstColors[i % burstColors.length], life: 50 + Math.random() * 30, kind: 'star',
+      });
+    }
+    runBurst();
   }
-  function stopConfetti() { cancelAnimationFrame(raf); ctx.clearRect(0, 0, cv.width, cv.height); }
+  function celebrate() {
+    if (reduceMotion) return;
+    cv.width = innerWidth; cv.height = innerHeight;
+    for (let i = 0; i < 260; i++) {
+      parts.push({
+        x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .6,
+        vx: -1 + Math.random() * 2, vy: 1.5 + Math.random() * 2.5, g: 0,
+        r: 4 + Math.random() * 6, rot: Math.random() * 6, vr: -.08 + Math.random() * .16,
+        c: burstColors[Math.floor(Math.random() * burstColors.length)], life: 600,
+        kind: Math.random() < .4 ? 'flake' : 'star',
+      });
+    }
+    runBurst();
+  }
+  function stopBurst() { cancelAnimationFrame(raf); parts = []; ctx.clearRect(0, 0, cv.width, cv.height); }
+
+  buildGarland();
+  sizeSnow();
+  if (!reduceMotion) requestAnimationFrame(snowLoop);
+  addEventListener('resize', () => { buildGarland(); sizeSnow(); });
 
   loadNames();
 })();

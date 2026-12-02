@@ -5,7 +5,7 @@ Trekker quizlag til julebordet, live på storskjerm.
 ## Bruk
 
 1. Rediger `ansatte.txt`: én person per linje, linjer som starter med `#` ignoreres.
-2. Åpne `index.html` (nøktern) eller `jul.html` (juletema med snø, lysslynge og bjellelyd) i en nettleser.
+2. Åpne `index.html` (juletema med snø, lysslynge og bjellelyd) eller `vanlig.html` (nøktern versjon) i en nettleser.
    - Via GitHub Pages eller en lokal webserver leses `ansatte.txt` automatisk.
    - Åpnet direkte fra disk (dobbeltklikk) blokkerer nettleseren dette. Da dukker det opp en
      boks der du drar inn eller velger `ansatte.txt`.
@@ -17,7 +17,7 @@ Trekker quizlag til julebordet, live på storskjerm.
 | Mellomrom    | Trekk neste                     |
 | A            | Trekk resten automatisk         |
 | F            | Fullskjerm                      |
-| M            | Lyd av/på (bare `jul.html`)     |
+| M            | Lyd av/på (bare `index.html`)   |
 
 ## Regler
 
