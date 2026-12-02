@@ -9,6 +9,7 @@ A team draw (lagtrekning) for the office Christmas party quiz, shown live on a b
 ## Files
 
 - `index.html`: the whole app. HTML, CSS and JS in one self-contained file. No external scripts or fonts, so it works offline from a USB stick.
+- `jul.html`: Christmas-themed copy of `index.html` (snow canvas, light garland, gift-wrapped stage, team emoji icons, WebAudio bell sounds with M to mute). The draw logic is duplicated, not shared: a fix to setup, `makePlan()` or the reveal flow must be applied to both files.
 - `ansatte.txt`: the name list, one person per line, `#` starts a comment line. The user edits it by hand (also directly on GitHub). The names came from the `Ansatte` table in the sibling project `vinlotteri` (Supabase), but this file is now the source of truth; it is not synced.
 - `trekning.py`: terminal fallback that does the same split. Python 3.10+, stdlib only. Kept as a backup if the big screen fails.
 
@@ -17,7 +18,7 @@ A team draw (lagtrekning) for the office Christmas party quiz, shown live on a b
 - Open `index.html` in a browser. Served over HTTP (GitHub Pages or any static server) it fetches `ansatte.txt` itself. Opened via `file://` the fetch is blocked, so the page shows a drop zone / file picker for `ansatte.txt` instead. Both paths must keep working.
 - Python fallback: `python trekning.py [--lag 4] [--ikke "Navn" ...] [--seed N] [--sakte]`
 
-## How the draw works (index.html)
+## How the draw works (index.html and jul.html)
 
 - Two views toggled with `.hidden`: `#setup` (tick who is present, team count 2–8, team names, captain mode) and `#draw` (stage + team columns + controls).
 - `makePlan()` decides the full result when the draw starts: crypto-shuffled people, plus a shuffled team order so the teams that get the extra person are random too. Person `i` goes to `teamOrder[i % teamCount]`, so sizes never differ by more than one. With captain mode the first `teamCount` entries are flagged as captains. Animation only reveals `state.plan`; never let animation code pick names.
